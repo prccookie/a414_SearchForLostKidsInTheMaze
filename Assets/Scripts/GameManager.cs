@@ -17,45 +17,49 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject button_left;
     public GameObject button_right;
 
+    public int level;//難易度、迷子の初期数
+    public int maigo;//迷子の現在数、0になると出口から出られる
+
     public GameObject MazeFrame;
     public GameObject[] MazeBlock;
     public GameObject WallBreaker;
+    public GameObject ExitMaker;
     private int[,] Breaker_table = {
         { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
         { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
         { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2},
-        { 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2},//ここまで入力済み
-
-        { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
-        { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
-        { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2},
         { 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2},
 
-        { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
-        { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
-        { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2},
-        { 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2},
+        { 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 3},
+        { 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 3},
+        { 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 2},
+        { 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 2},
 
-        { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
-        { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
-        { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2},
-        { 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2},
+        { 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 9},
+        { 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 9},
+        { 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 2},
+        { 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 2},
 
-        { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
-        { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
-        { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2},
-        { 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2},
+        { 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 9},
+        { 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 9},
+        { 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 4},
+        { 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 4},
 
-        { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
-        { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
-        { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2},
-        { 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2},
-    };
-    //private int[] Breaker_table2;
+        { 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 6},
+        { 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 6},
+        { 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 4},
+        { 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 4},
+
+        { 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 8},
+        { 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 8},
+        { 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 4},
+        { 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 4},
+    };//迷路の経路24通り
 
     // Start is called before the first frame update
     void Start()
     {
+        maigo = level;
         MazeMake();
     }
 
@@ -109,23 +113,55 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         MazeMake2(24.5f, 14.5f);
         MazeMake2(24.5f, 24.5f);
 
-        int m = Random.Range(0, 24);
+        int m = Random.Range(0, 24);//迷路の経路をランダムで決定
         int n = Breaker_table[m,12];//Exitナンバー出口の位置
-
+        int o = Random.Range(0, 2);//出口矢印の向き。Exitナンバーが3,7,9の場合は向きが2種類ある
+        //壁に穴をあけて迷路の経路を作成
         if (Breaker_table[m, 0] == 1)
-        Instantiate(WallBreaker, new Vector3(9.5f, 0.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(9.5f, 0.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
         if (Breaker_table[m, 1] == 1)
             Instantiate(WallBreaker, new Vector3(19.5f, 0.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(0.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(10.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(20.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(9.5f, 10.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(19.5f, 10.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(9.5f, 20.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(19.5f, 20.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(0.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(10.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
-        Instantiate(WallBreaker, new Vector3(20.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 2] == 1)
+            Instantiate(WallBreaker, new Vector3(0.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 3] == 1)
+            Instantiate(WallBreaker, new Vector3(10.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 4] == 1)
+            Instantiate(WallBreaker, new Vector3(20.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 5] == 1)
+            Instantiate(WallBreaker, new Vector3(9.5f, 10.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 6] == 1)
+            Instantiate(WallBreaker, new Vector3(19.5f, 10.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 7] == 1)
+            Instantiate(WallBreaker, new Vector3(0.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 8] == 1)
+            Instantiate(WallBreaker, new Vector3(10.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 9] == 1)
+            Instantiate(WallBreaker, new Vector3(20.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 10] == 1)
+            Instantiate(WallBreaker, new Vector3(9.5f, 20.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
+        if (Breaker_table[m, 11] == 1)
+            Instantiate(WallBreaker, new Vector3(19.5f, 20.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
+        //壁に穴をあけて出口を作成
+        if (n == 2)
+            Instantiate(ExitMaker, new Vector3(10.0f + Random.Range(0, 9), -0.5f, 0.0f), Quaternion.Euler(0, 0, 180));
+        if (n == 4)
+            Instantiate(ExitMaker, new Vector3(-0.5f, 10.0f + Random.Range(0, 9), 0.0f), Quaternion.Euler(0, 0, 90));
+        if (n == 6)
+            Instantiate(ExitMaker, new Vector3(29.5f, 10.0f + Random.Range(0, 9), 0.0f), Quaternion.Euler(0, 0, 270));
+        if (n == 8)
+            Instantiate(ExitMaker, new Vector3(10.0f + Random.Range(0, 9), 29.5f, 0.0f), Quaternion.identity);
+        if (n == 3 && o == 0)
+            Instantiate(ExitMaker, new Vector3(20.0f + Random.Range(0, 9), -0.5f, 0.0f), Quaternion.Euler(0, 0, 180));
+        if (n == 3 && o == 1)
+            Instantiate(ExitMaker, new Vector3(29.5f, 0.0f + Random.Range(0, 9), 0.0f), Quaternion.Euler(0, 0, 270));
+        if (n == 7 && o == 0)
+            Instantiate(ExitMaker, new Vector3(-0.5f, 20.0f + Random.Range(0, 9), 0.0f), Quaternion.Euler(0, 0, 90));
+        if (n == 7 && o == 1)
+            Instantiate(ExitMaker, new Vector3(0.0f + Random.Range(0, 9), 29.5f, 0.0f), Quaternion.identity);
+        if (n == 9 && o == 0)
+            Instantiate(ExitMaker, new Vector3(29.5f, 20.0f + Random.Range(0, 9), 0.0f), Quaternion.Euler(0, 0, 270));
+        if (n == 9 && o == 1)
+            Instantiate(ExitMaker, new Vector3(20.0f + Random.Range(0, 9), 29.5f, 0.0f), Quaternion.identity);
     }
     public void MazeMake2(float x, float y)
     {

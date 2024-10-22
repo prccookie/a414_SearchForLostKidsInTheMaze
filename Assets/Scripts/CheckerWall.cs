@@ -23,7 +23,7 @@ public class CheckerWall : MonoBehaviour
         yourname = collision.gameObject.name;
         yourname = yourname.Substring(0, 4);
         //if (collision.gameObject.tag == "Wall")
-        if (yourname == "Wall")
+        if (yourname == "Wall" || (yourname == "Exit" && GameManager.Instance.maigo > 0))
         {
             if (myname == "Checker_U")
             {
