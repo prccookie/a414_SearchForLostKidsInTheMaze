@@ -4,10 +4,16 @@ using UnityEngine;
 
 public class GameManager : SingletonMonoBehaviour<GameManager>
 {
+    public GameObject mainCamera;
+    public GameObject subCamera;
+    public Camera cam1;
+    public Camera cam2;
+
     public bool key_up;
     public bool key_down;
     public bool key_left;
     public bool key_right;
+    public bool key_push;
     public bool wall_up;
     public bool wall_down;
     public bool wall_left;
@@ -16,6 +22,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject button_down;
     public GameObject button_left;
     public GameObject button_right;
+
+    private bool map = false;//全体図表示中フラグ
+    private bool pause = false;//ポーズ中フラグ
 
     public int level;//難易度、迷子の初期数
     public int maigo;//迷子の現在数、0になると出口から出られる
@@ -59,14 +68,18 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     // Start is called before the first frame update
     void Start()
     {
+        cam1 = mainCamera.GetComponent<Camera>();
+        cam2 = subCamera.GetComponent<Camera>();
+
         maigo = level;
         MazeMake();
+        subCamera.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (wall_down)
+        if (wall_down || key_push)
         {
             button_down.SetActive(false);
         }
@@ -74,7 +87,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             button_down.SetActive(true);
         }
-        if (wall_up)
+        if (wall_up || key_push)
         {
             button_up.SetActive(false);
         }
@@ -82,7 +95,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             button_up.SetActive(true);
         }
-        if (wall_left)
+        if (wall_left || key_push)
         {
             button_left.SetActive(false);
         }
@@ -90,7 +103,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             button_left.SetActive(true);
         }
-        if (wall_right)
+        if (wall_right || key_push)
         {
             button_right.SetActive(false);
         }
@@ -114,29 +127,29 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         MazeMake2(24.5f, 24.5f);
 
         int m = Random.Range(0, 24);//迷路の経路をランダムで決定
-        int n = Breaker_table[m,12];//Exitナンバー出口の位置
+        int n = Breaker_table[m, 12];//Exitナンバー出口の位置
         int o = Random.Range(0, 2);//出口矢印の向き。Exitナンバーが3,7,9の場合は向きが2種類ある
         //壁に穴をあけて迷路の経路を作成
         if (Breaker_table[m, 0] == 1)
             Instantiate(WallBreaker, new Vector3(9.5f, 0.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
         if (Breaker_table[m, 1] == 1)
-            Instantiate(WallBreaker, new Vector3(19.5f, 0.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(19.5f, 0.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
         if (Breaker_table[m, 2] == 1)
-            Instantiate(WallBreaker, new Vector3(0.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(0.0f + Random.Range(0, 9), 9.5f, 0.0f), Quaternion.identity);
         if (Breaker_table[m, 3] == 1)
-            Instantiate(WallBreaker, new Vector3(10.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(10.0f + Random.Range(0, 9), 9.5f, 0.0f), Quaternion.identity);
         if (Breaker_table[m, 4] == 1)
-            Instantiate(WallBreaker, new Vector3(20.0f+Random.Range(0,9), 9.5f, 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(20.0f + Random.Range(0, 9), 9.5f, 0.0f), Quaternion.identity);
         if (Breaker_table[m, 5] == 1)
-            Instantiate(WallBreaker, new Vector3(9.5f, 10.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(9.5f, 10.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
         if (Breaker_table[m, 6] == 1)
-            Instantiate(WallBreaker, new Vector3(19.5f, 10.0f+Random.Range(0,9), 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(19.5f, 10.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
         if (Breaker_table[m, 7] == 1)
-            Instantiate(WallBreaker, new Vector3(0.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(0.0f + Random.Range(0, 9), 19.5f, 0.0f), Quaternion.identity);
         if (Breaker_table[m, 8] == 1)
-            Instantiate(WallBreaker, new Vector3(10.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(10.0f + Random.Range(0, 9), 19.5f, 0.0f), Quaternion.identity);
         if (Breaker_table[m, 9] == 1)
-            Instantiate(WallBreaker, new Vector3(20.0f+Random.Range(0,9), 19.5f, 0.0f), Quaternion.identity);
+            Instantiate(WallBreaker, new Vector3(20.0f + Random.Range(0, 9), 19.5f, 0.0f), Quaternion.identity);
         if (Breaker_table[m, 10] == 1)
             Instantiate(WallBreaker, new Vector3(9.5f, 20.0f + Random.Range(0, 9), 0.0f), Quaternion.identity);
         if (Breaker_table[m, 11] == 1)
@@ -165,8 +178,31 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     }
     public void MazeMake2(float x, float y)
     {
-        int m = Random.Range(0,MazeBlock.Length);
-        int n = Random.Range(0,4);
-        Instantiate(MazeBlock[m], new Vector3(x, y, 0.0f), Quaternion.Euler(0, 0, 90*n));
+        int m = Random.Range(0, MazeBlock.Length);
+        int n = Random.Range(0, 4);
+        Instantiate(MazeBlock[m], new Vector3(x, y, 0.0f), Quaternion.Euler(0, 0, 90 * n));
+    }
+    public void KeyPush()
+    {
+        key_push = true;
+        Invoke("KeyPush2", 0.05f);
+    }
+    private void KeyPush2()
+    {
+        key_push = false;
+    }
+    public void Clear()
+    {
+    }
+    public void CameraChange()
+    {
+        // 各カメラオブジェクトの有効フラグを逆転(true→false,false→true)させる
+        mainCamera.SetActive(!mainCamera.activeSelf);
+        subCamera.SetActive(!subCamera.activeSelf);
+        map = !map;
+    }
+    public void PauseChange()
+    {
+        pause = !pause;
     }
 }

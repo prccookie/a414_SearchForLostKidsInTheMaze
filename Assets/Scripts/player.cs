@@ -42,5 +42,22 @@ public class player : MonoBehaviour
             this.gameObject.transform.position += transform.right;
             GameManager.Instance.key_right = false;
         }
+
+        if (this.gameObject.transform.position.x >= 30)
+        {
+            GameManager.Instance.Clear();
+        }
+        if (this.gameObject.transform.position.x <= -1)
+        {
+            GameManager.Instance.Clear();
+        }
+        if (this.gameObject.transform.position.y >= 30)
+        {
+            GameManager.Instance.Clear();
+        }
+        if (this.gameObject.transform.position.y <= -1)
+        {
+            GameManager.Instance.Clear();
+        }
     }
 }

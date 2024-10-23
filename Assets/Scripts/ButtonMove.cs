@@ -38,5 +38,7 @@ public class ButtonMove : MonoBehaviour, IPointerClickHandler
         {
             GameManager.Instance.key_left = true;
         }
+        //押されたら、一時的にすべてのボタンを無効化する。
+        GameManager.Instance.KeyPush();
     }
 }
