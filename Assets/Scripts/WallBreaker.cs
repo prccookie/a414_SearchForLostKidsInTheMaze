@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class WallBreaker : MonoBehaviour
 {
-    public string yourname;
+    private string yourname;
 
     // Start is called before the first frame update
     void Start()
@@ -25,11 +25,11 @@ public class WallBreaker : MonoBehaviour
         if (yourname == "Wall")
         {
             Destroy(collision.gameObject);
-            Destroy(this.gameObject);
+            Destroy(transform.parent.gameObject);
         }
         else
         {
-            Destroy(this.gameObject);
+            Destroy(transform.parent.gameObject);
         }
     }
 }

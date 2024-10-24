@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public class ButtonHeader : MonoBehaviour, IPointerClickHandler
 {
-    public string myname;
+    private string myname;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,6 +22,10 @@ public class ButtonHeader : MonoBehaviour, IPointerClickHandler
         if (myname == "map")
         {
             GameManager.Instance.CameraChange();
+        }
+        if (myname == "pause")
+        {
+            GameManager.Instance.PauseChange();
         }
     }
 }

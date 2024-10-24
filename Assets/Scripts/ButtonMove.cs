@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 
 public class ButtonMove : MonoBehaviour, IPointerClickHandler
 {
-    public string myname;
+    private string myname;
     // Start is called before the first frame update
     void Start()
     {

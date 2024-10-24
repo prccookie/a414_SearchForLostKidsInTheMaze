@@ -5,12 +5,16 @@ using UnityEngine;
 
 public class CheckerWall_M : MonoBehaviour
 {
-    public string myname;
-    public string yourname;
+    private string myname;
+    private string yourname;
+    private GameObject myparent;
+    private lostkid lKid;
     // Start is called before the first frame update
     void Start()
     {
         myname = this.name;
+        myparent = this.transform.parent.gameObject;
+        lKid = myparent.GetComponent<lostkid>();
     }
 
     // Update is called once per frame
@@ -22,43 +26,42 @@ public class CheckerWall_M : MonoBehaviour
     {
         yourname = collision.gameObject.name;
         yourname = yourname.Substring(0, 4);
-        //if (collision.gameObject.tag == "Wall")
-        if (yourname == "Wall" || (yourname == "Exit" && GameManager.Instance.maigo > 0))
+        if (yourname == "Wall" || yourname == "Exit")
         {
             if (myname == "Checker_U")
             {
-                GameManager.Instance.wall_up = true;
+                lKid.wall_up = true;
             }
             if (myname == "Checker_R")
             {
-                GameManager.Instance.wall_right = true;
+                lKid.wall_right = true;
             }
             if (myname == "Checker_D")
             {
-                GameManager.Instance.wall_down = true;
+                lKid.wall_down = true;
             }
             if (myname == "Checker_L")
             {
-                GameManager.Instance.wall_left = true;
+                lKid.wall_left = true;
             }
         }
         else
         {
             if (myname == "Checker_U")
             {
-                GameManager.Instance.wall_up = false;
+                lKid.wall_up = false;
             }
             if (myname == "Checker_R")
             {
-                GameManager.Instance.wall_right = false;
+                lKid.wall_right = false;
             }
             if (myname == "Checker_D")
             {
-                GameManager.Instance.wall_down = false;
+                lKid.wall_down = false;
             }
             if (myname == "Checker_L")
             {
-                GameManager.Instance.wall_left = false;
+                lKid.wall_left = false;
             }
         }
     }

@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class CheckerWall : MonoBehaviour
 {
-    public string myname;
-    public string yourname;
+    private string myname;
+    private string yourname;
     // Start is called before the first frame update
     void Start()
     {

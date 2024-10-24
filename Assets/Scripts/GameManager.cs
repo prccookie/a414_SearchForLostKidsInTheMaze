@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : SingletonMonoBehaviour<GameManager>
 {
@@ -23,7 +24,24 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject button_left;
     public GameObject button_right;
 
-    private bool map = false;//全体図表示中フラグ
+    public Vector2 p1;//自機の現在位置
+
+    [SerializeField]
+    private GameObject score_back;
+    [SerializeField]
+    private GameObject score_front;
+    private Image im_back;
+    private Image im_front;
+    [SerializeField]
+    private GameObject PausePanel;
+    [SerializeField]
+    private GameObject score_back_p;
+    [SerializeField]
+    private GameObject score_front_p;
+    private Image im_back_p;
+    private Image im_front_p;
+
+    public bool map = false;//全体図表示中フラグ
     private bool pause = false;//ポーズ中フラグ
 
     public int level;//難易度、迷子の初期数
@@ -33,6 +51,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject[] MazeBlock;
     public GameObject WallBreaker;
     public GameObject ExitMaker;
+    public GameObject LostKid;
     private int[,] Breaker_table = {
         { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
         { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
@@ -71,6 +90,12 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         cam1 = mainCamera.GetComponent<Camera>();
         cam2 = subCamera.GetComponent<Camera>();
 
+        im_back = score_back.GetComponent<Image>();
+        im_front = score_front.GetComponent<Image>();
+        im_back.fillAmount = level / 5.0f;
+        im_back_p = score_back_p.GetComponent<Image>();
+        im_front_p = score_front_p.GetComponent<Image>();
+
         maigo = level;
         MazeMake();
         subCamera.SetActive(false);
@@ -79,6 +104,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     // Update is called once per frame
     void Update()
     {
+        p1 = this.transform.position;
+        im_front.fillAmount = (level - maigo) / 5.0f;
+
         if (wall_down || key_push)
         {
             button_down.SetActive(false);
@@ -175,12 +203,20 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             Instantiate(ExitMaker, new Vector3(29.5f, 20.0f + Random.Range(0, 9), 0.0f), Quaternion.Euler(0, 0, 270));
         if (n == 9 && o == 1)
             Instantiate(ExitMaker, new Vector3(20.0f + Random.Range(0, 9), 29.5f, 0.0f), Quaternion.identity);
+
+        KidsSet(level);
     }
     public void MazeMake2(float x, float y)
     {
         int m = Random.Range(0, MazeBlock.Length);
         int n = Random.Range(0, 4);
         Instantiate(MazeBlock[m], new Vector3(x, y, 0.0f), Quaternion.Euler(0, 0, 90 * n));
+    }
+    public void KidsSet(int n)
+    {
+        if (n == 0) return;
+        //Instantiate(LostKid,new Vector3(), Quaternion.identity);
+        KidsSet(n - 1);
     }
     public void KeyPush()
     {
@@ -204,5 +240,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public void PauseChange()
     {
         pause = !pause;
+        Time.timeScale = 1.0f * System.Convert.ToInt32(!pause);
+        PausePanel.SetActive(pause);
+        im_back_p.fillAmount = im_back.fillAmount;
+        im_front_p.fillAmount = im_front.fillAmount;
     }
 }
