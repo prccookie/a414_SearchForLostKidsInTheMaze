@@ -40,7 +40,14 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     private GameObject score_front_p;
     private Image im_back_p;
     private Image im_front_p;
+    [SerializeField]
+    private GameObject TitleUI;//タイトル画面
+    [SerializeField]
+    private GameObject MaingameUI;//プレイ中のUI
+    [SerializeField]
+    private GameObject ResultUI;//リザルト画面
 
+    public int scene; //現在のシーン 0:タイトル画面、1:ゲーム中、2:リザルト画面
     public bool map = false;//全体図表示中フラグ
     private bool pause = false;//ポーズ中フラグ
 
@@ -104,9 +111,11 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     // Update is called once per frame
     void Update()
     {
+        //自機の動きはGameManagerでコントロールする（自機はGameManagerに追従して動く）
         p1 = this.transform.position;
+        //迷子回収ゲージの表示
         im_front.fillAmount = (level - maigo) / 5.0f;
-
+        //移動ボタンの表示の有無
         if (wall_down || key_push)
         {
             button_down.SetActive(false);
@@ -138,6 +147,24 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         else
         {
             button_right.SetActive(true);
+        }
+        //タイトル画面の表示の有無
+        if (scene == 0)
+        {
+            TitleUI.SetActive(true);
+        }
+        else
+        {
+            TitleUI.SetActive(false);
+        }
+        //MaingameUI(ポーズボタンやタイム)の表示の有無
+        if (scene == 1)
+        {
+            MaingameUI.SetActive(true);
+        }
+        else
+        {
+            MaingameUI.SetActive(false);
         }
     }
 
@@ -227,8 +254,27 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     {
         key_push = false;
     }
-    public void Clear()
+    public void GameTitle()
     {
+        subCamera.SetActive(false);
+        Time.timeScale = 0.0f;
+        scene = 0;
+        this.transform.position = Vector3.zero;
+    }
+    public void GameStart()
+    {
+        maigo = level;
+        MazeMake();
+        subCamera.SetActive(false);
+        Time.timeScale = 1.0f;
+        scene = 1;
+    }
+    public void GameClear()
+    {
+        subCamera.SetActive(false);
+        Time.timeScale = 0.0f;
+        scene = 2;
+        this.transform.position = Vector3.zero;
     }
     public void CameraChange()
     {
