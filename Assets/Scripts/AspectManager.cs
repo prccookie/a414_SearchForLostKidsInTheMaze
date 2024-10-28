@@ -22,7 +22,7 @@ public class AspectManager : MonoBehaviour
         ScWidth = Screen.width;
         ScAspect = ScWidth / ScHeight;
         ScCamera = (8 * 0.75f / ScAspect + 8) / 2;
-        ScCamera2 = 22 * 0.75f / ScAspect;
+        ScCamera2 = 24 * 0.8f / ScAspect;
         GameManager.Instance.cam1.orthographicSize = ScCamera;
         GameManager.Instance.cam2.orthographicSize = ScCamera2;
     }
