@@ -46,8 +46,18 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     private GameObject MaingameUI;//プレイ中のUI
     [SerializeField]
     private GameObject ResultUI;//リザルト画面
+    [SerializeField]
+    private GameObject Howto;
+    [SerializeField]
+    private GameObject BestTime;
+    [SerializeField]
+    private GameObject LvSelect;
+    [SerializeField]
+    private GameObject Conglaturations;
 
     public int scene; //現在のシーン 0:タイトル画面、1:ゲーム中、2:リザルト画面
+    public bool menu; //false:遊び方説明画面 true:ベストタイム画面
+    public bool lvsel; //true:難易度選択画面
     public bool map = false;//全体図表示中フラグ
     private bool pause = false;//ポーズ中フラグ
 
@@ -59,6 +69,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject WallBreaker;
     public GameObject ExitMaker;
     public GameObject LostKid;
+    private int[][] KidPos = new int[8][];//迷子の基礎座標
+    private int[] temp;//シャッフル用一時ファイル
+    private int randomIndex;//シャッフル用インデックス
     private int[,] Breaker_table = {
         { 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 7},
         { 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 7},
@@ -99,13 +112,24 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
 
         im_back = score_back.GetComponent<Image>();
         im_front = score_front.GetComponent<Image>();
-        im_back.fillAmount = level / 5.0f;
         im_back_p = score_back_p.GetComponent<Image>();
         im_front_p = score_front_p.GetComponent<Image>();
 
-        maigo = level;
-        MazeMake();
-        subCamera.SetActive(false);
+        Conglaturations.SetActive(false);
+        //maigo = level;
+        //MazeMake();
+        //subCamera.SetActive(false);
+        //迷子の基礎座標
+        KidPos[0] = new int[] { 0, 10 };
+        KidPos[1] = new int[] { 0, 20 };
+        KidPos[2] = new int[] { 10, 0 };
+        KidPos[3] = new int[] { 10, 10 };
+        KidPos[4] = new int[] { 10, 20 };
+        KidPos[5] = new int[] { 20, 0 };
+        KidPos[6] = new int[] { 20, 10 };
+        KidPos[7] = new int[] { 20, 20 };
+
+        GameTitle();
     }
 
     // Update is called once per frame
@@ -152,10 +176,24 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         if (scene == 0)
         {
             TitleUI.SetActive(true);
+            //遊び方説明などの表示の有無
+            LvSelect.SetActive(lvsel);
+            if (!lvsel) 
+            {
+                Howto.SetActive(!menu);
+                BestTime.SetActive(menu);
+            }
+            else
+            {
+                Howto.SetActive(false);
+                BestTime.SetActive(false);
+            }
         }
         else
         {
             TitleUI.SetActive(false);
+            menu = false;
+            lvsel = false;
         }
         //MaingameUI(ポーズボタンやタイム)の表示の有無
         if (scene == 1)
@@ -165,6 +203,15 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         else
         {
             MaingameUI.SetActive(false);
+        }
+        //リザルト画面の表示の有無
+        if (scene == 2)
+        {
+            ResultUI.SetActive(true);
+        }
+        else
+        {
+            ResultUI.SetActive(false);
         }
     }
 
@@ -231,7 +278,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         if (n == 9 && o == 1)
             Instantiate(ExitMaker, new Vector3(20.0f + Random.Range(0, 9), 29.5f, 0.0f), Quaternion.identity);
 
-        KidsSet(level);
+        Shuffle(KidPos);
     }
     public void MazeMake2(float x, float y)
     {
@@ -242,7 +289,11 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public void KidsSet(int n)
     {
         if (n == 0) return;
-        //Instantiate(LostKid,new Vector3(), Quaternion.identity);
+        int x = KidPos[n][0];
+        int y = KidPos[n][1];
+        int a = Random.Range(0, 10);
+        int b = Random.Range(0, 10);
+        Instantiate(LostKid, new Vector3(x + a, y + b, 0.0f), Quaternion.identity);
         KidsSet(n - 1);
     }
     public void KeyPush()
@@ -264,13 +315,21 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public void GameStart()
     {
         maigo = level;
+        KidsSet(level);
         MazeMake();
         subCamera.SetActive(false);
+        im_back.fillAmount = level / 5.0f;
         Time.timeScale = 1.0f;
         scene = 1;
     }
     public void GameClear()
     {
+        Conglaturations.SetActive(true);
+        Invoke("GameResult", 2.0f);
+    }
+    public void GameResult()
+    {
+        Conglaturations.SetActive(false);
         subCamera.SetActive(false);
         Time.timeScale = 0.0f;
         scene = 2;
@@ -290,5 +349,19 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         PausePanel.SetActive(pause);
         im_back_p.fillAmount = im_back.fillAmount;
         im_front_p.fillAmount = im_front.fillAmount;
+    }
+    private void Shuffle(int[][] num)
+    {
+        for (int i = 0; i < num.Length; i++)
+        {
+            //（説明１）現在の要素を預けておく
+            temp = num[i];
+            //（説明２）入れ替える先をランダムに選ぶ
+            randomIndex = Random.Range(0, num.Length);
+            //（説明３）現在の要素に上書き
+            num[i] = num[randomIndex];
+            //（説明４）入れ替え元に預けておいた要素を与える
+            num[randomIndex] = temp;
+        }
     }
 }

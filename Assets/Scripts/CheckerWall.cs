@@ -6,7 +6,7 @@ using UnityEngine;
 public class CheckerWall : MonoBehaviour
 {
     private string myname;
-    private string yourname;
+    //private string yourname;
     // Start is called before the first frame update
     void Start()
     {
@@ -20,10 +20,10 @@ public class CheckerWall : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
-        yourname = collision.gameObject.name;
-        yourname = yourname.Substring(0, 4);
-        //if (collision.gameObject.tag == "Wall")
-        if (yourname == "Wall" || (yourname == "Exit" && GameManager.Instance.maigo > 0))
+        //yourname = collision.gameObject.name;
+        //yourname = yourname.Substring(0, 4);
+        if (collision.gameObject.tag == "Wall")
+        //if (yourname == "Wall" || (yourname == "Exit" && GameManager.Instance.maigo > 0))
         {
             if (myname == "Checker_U")
             {
@@ -42,7 +42,12 @@ public class CheckerWall : MonoBehaviour
                 GameManager.Instance.wall_left = true;
             }
         }
-        else
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        //yourname = collision.gameObject.name;
+        //yourname = yourname.Substring(0, 4);
+        if (collision.gameObject.tag == "Wall")
         {
             if (myname == "Checker_U")
             {

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4435113107569811421}
   m_Layer: 0
   m_Name: Wall_H (26)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 4040363643215095192}
   m_Layer: 0
   m_Name: Wall_H (12)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 3239741159571657739}
   m_Layer: 0
   m_Name: Wall_H (50)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 5456151961796864754}
   m_Layer: 0
   m_Name: Wall_V (11)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -457,7 +457,7 @@ GameObject:
   - component: {fileID: 7886838504259248785}
   m_Layer: 0
   m_Name: Wall_H (29)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -568,7 +568,7 @@ GameObject:
   - component: {fileID: 5420514349278749928}
   m_Layer: 0
   m_Name: Wall_H (32)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -679,7 +679,7 @@ GameObject:
   - component: {fileID: 318172853816455186}
   m_Layer: 0
   m_Name: Wall_V (67)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -786,9 +786,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3785534174945271346}
+  - component: {fileID: 7432320176763329945}
   m_Layer: 0
   m_Name: MazeBlock_01
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -889,6 +890,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7432320176763329945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839556436499955998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a24fc64ef6bc140837f51d751cc47d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &961708175985905884
 GameObject:
   m_ObjectHideFlags: 0
@@ -902,7 +915,7 @@ GameObject:
   - component: {fileID: 618268060233261527}
   m_Layer: 0
   m_Name: Wall_H (68)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1013,7 +1026,7 @@ GameObject:
   - component: {fileID: 8104459802501777091}
   m_Layer: 0
   m_Name: Wall_H (16)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1124,7 +1137,7 @@ GameObject:
   - component: {fileID: 3627435744096495023}
   m_Layer: 0
   m_Name: Wall_H (33)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1235,7 +1248,7 @@ GameObject:
   - component: {fileID: 3986753777964461157}
   m_Layer: 0
   m_Name: Wall_V (38)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1346,7 +1359,7 @@ GameObject:
   - component: {fileID: 3904652260953901352}
   m_Layer: 0
   m_Name: Wall_V (43)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1457,7 +1470,7 @@ GameObject:
   - component: {fileID: 5199933616641471967}
   m_Layer: 0
   m_Name: Wall_V (46)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1568,7 +1581,7 @@ GameObject:
   - component: {fileID: 3307928351266106370}
   m_Layer: 0
   m_Name: Wall_V (6)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1679,7 +1692,7 @@ GameObject:
   - component: {fileID: 5366219308374866567}
   m_Layer: 0
   m_Name: Wall_V (34)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1790,7 +1803,7 @@ GameObject:
   - component: {fileID: 3268324040047653020}
   m_Layer: 0
   m_Name: Wall_V (29)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1901,7 +1914,7 @@ GameObject:
   - component: {fileID: 6580774714610720124}
   m_Layer: 0
   m_Name: Wall_H (10)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2012,7 +2025,7 @@ GameObject:
   - component: {fileID: 108791220217420133}
   m_Layer: 0
   m_Name: Wall_H (65)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2123,7 +2136,7 @@ GameObject:
   - component: {fileID: 686739601769475562}
   m_Layer: 0
   m_Name: Wall_V (36)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2234,7 +2247,7 @@ GameObject:
   - component: {fileID: 6918661635098368720}
   m_Layer: 0
   m_Name: Wall_H (58)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2345,7 +2358,7 @@ GameObject:
   - component: {fileID: 5013684132220512253}
   m_Layer: 0
   m_Name: Wall_H (31)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2456,7 +2469,7 @@ GameObject:
   - component: {fileID: 263172276278285346}
   m_Layer: 0
   m_Name: Wall_V (21)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2567,7 +2580,7 @@ GameObject:
   - component: {fileID: 3242937120830393444}
   m_Layer: 0
   m_Name: Wall_V (56)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2678,7 +2691,7 @@ GameObject:
   - component: {fileID: 1398725279181001720}
   m_Layer: 0
   m_Name: Wall_V (18)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2789,7 +2802,7 @@ GameObject:
   - component: {fileID: 6544333220702180803}
   m_Layer: 0
   m_Name: Wall_V (76)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2900,7 +2913,7 @@ GameObject:
   - component: {fileID: 1621001646960850911}
   m_Layer: 0
   m_Name: Wall_H (30)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3011,7 +3024,7 @@ GameObject:
   - component: {fileID: 4723980097973017163}
   m_Layer: 0
   m_Name: Wall_H (49)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3122,7 +3135,7 @@ GameObject:
   - component: {fileID: 5874464023383939803}
   m_Layer: 0
   m_Name: Wall_H (19)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3233,7 +3246,7 @@ GameObject:
   - component: {fileID: 2412561289170622236}
   m_Layer: 0
   m_Name: Wall_V (65)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3344,7 +3357,7 @@ GameObject:
   - component: {fileID: 2150524495003850392}
   m_Layer: 0
   m_Name: Wall_V (71)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3455,7 +3468,7 @@ GameObject:
   - component: {fileID: 6752043308379931822}
   m_Layer: 0
   m_Name: Wall_H (54)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3566,7 +3579,7 @@ GameObject:
   - component: {fileID: 8721178210980634524}
   m_Layer: 0
   m_Name: Wall_H (71)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3677,7 +3690,7 @@ GameObject:
   - component: {fileID: 1769529137726746259}
   m_Layer: 0
   m_Name: Wall_H (34)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3788,7 +3801,7 @@ GameObject:
   - component: {fileID: 6319819657436103254}
   m_Layer: 0
   m_Name: Wall_V (10)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3899,7 +3912,7 @@ GameObject:
   - component: {fileID: 5952407383949633895}
   m_Layer: 0
   m_Name: Wall_H (46)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4010,7 +4023,7 @@ GameObject:
   - component: {fileID: 3398477492288846548}
   m_Layer: 0
   m_Name: Wall_H (82)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4121,7 +4134,7 @@ GameObject:
   - component: {fileID: 7247305839663581583}
   m_Layer: 0
   m_Name: Wall_H (7)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4232,7 +4245,7 @@ GameObject:
   - component: {fileID: 7563197734470207089}
   m_Layer: 0
   m_Name: Wall_H (76)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4343,7 +4356,7 @@ GameObject:
   - component: {fileID: 8458109930910884585}
   m_Layer: 0
   m_Name: Wall_V (1)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4454,7 +4467,7 @@ GameObject:
   - component: {fileID: 4590522936056412860}
   m_Layer: 0
   m_Name: Wall_V (47)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4565,7 +4578,7 @@ GameObject:
   - component: {fileID: 6159528789955519503}
   m_Layer: 0
   m_Name: Wall_V (41)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4676,7 +4689,7 @@ GameObject:
   - component: {fileID: 8891060981849971323}
   m_Layer: 0
   m_Name: Wall_V (53)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4787,7 +4800,7 @@ GameObject:
   - component: {fileID: 8509823386869037146}
   m_Layer: 0
   m_Name: Wall_H (9)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4898,7 +4911,7 @@ GameObject:
   - component: {fileID: 7147912832634331957}
   m_Layer: 0
   m_Name: Wall_H (28)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5009,7 +5022,7 @@ GameObject:
   - component: {fileID: 3806420829487423696}
   m_Layer: 0
   m_Name: Wall_V (12)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5120,7 +5133,7 @@ GameObject:
   - component: {fileID: 2749812231640685882}
   m_Layer: 0
   m_Name: Wall_H (8)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5231,7 +5244,7 @@ GameObject:
   - component: {fileID: 9077176683741900018}
   m_Layer: 0
   m_Name: Wall_H (40)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5342,7 +5355,7 @@ GameObject:
   - component: {fileID: 7468338447382402253}
   m_Layer: 0
   m_Name: Wall_H (41)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5453,7 +5466,7 @@ GameObject:
   - component: {fileID: 4752188326500568932}
   m_Layer: 0
   m_Name: Wall_H (20)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5564,7 +5577,7 @@ GameObject:
   - component: {fileID: 1512204255450543861}
   m_Layer: 0
   m_Name: Wall_V (24)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5675,7 +5688,7 @@ GameObject:
   - component: {fileID: 658630623990013386}
   m_Layer: 0
   m_Name: Wall_H (70)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5786,7 +5799,7 @@ GameObject:
   - component: {fileID: 2708307764337106647}
   m_Layer: 0
   m_Name: Wall_V (4)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5897,7 +5910,7 @@ GameObject:
   - component: {fileID: 292825148075210987}
   m_Layer: 0
   m_Name: Wall_H (90)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6008,7 +6021,7 @@ GameObject:
   - component: {fileID: 4329823645632656200}
   m_Layer: 0
   m_Name: Wall_H (42)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6119,7 +6132,7 @@ GameObject:
   - component: {fileID: 6416177838830629477}
   m_Layer: 0
   m_Name: Wall_H (88)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6230,7 +6243,7 @@ GameObject:
   - component: {fileID: 599424787030355664}
   m_Layer: 0
   m_Name: Wall_H (24)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6341,7 +6354,7 @@ GameObject:
   - component: {fileID: 3461124220485484238}
   m_Layer: 0
   m_Name: Wall_V (27)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6452,7 +6465,7 @@ GameObject:
   - component: {fileID: 5078058380021325720}
   m_Layer: 0
   m_Name: Wall_V (84)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6563,7 +6576,7 @@ GameObject:
   - component: {fileID: 563987483002700294}
   m_Layer: 0
   m_Name: Wall_V (37)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6674,7 +6687,7 @@ GameObject:
   - component: {fileID: 8746044789725526342}
   m_Layer: 0
   m_Name: Wall_V (26)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6785,7 +6798,7 @@ GameObject:
   - component: {fileID: 8312716559397490801}
   m_Layer: 0
   m_Name: Wall_V (8)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6896,7 +6909,7 @@ GameObject:
   - component: {fileID: 989971277809779421}
   m_Layer: 0
   m_Name: Wall_H (66)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7007,7 +7020,7 @@ GameObject:
   - component: {fileID: 5245799957366501122}
   m_Layer: 0
   m_Name: Wall_H (37)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7118,7 +7131,7 @@ GameObject:
   - component: {fileID: 6378358503199723015}
   m_Layer: 0
   m_Name: Wall_H (25)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7229,7 +7242,7 @@ GameObject:
   - component: {fileID: 7282890815691714637}
   m_Layer: 0
   m_Name: Wall_V (62)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7340,7 +7353,7 @@ GameObject:
   - component: {fileID: 5077821149097666221}
   m_Layer: 0
   m_Name: Wall_H (67)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7451,7 +7464,7 @@ GameObject:
   - component: {fileID: 4883604868667570899}
   m_Layer: 0
   m_Name: Wall_V (5)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7562,7 +7575,7 @@ GameObject:
   - component: {fileID: 7315219119727750468}
   m_Layer: 0
   m_Name: Wall_V (35)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7673,7 +7686,7 @@ GameObject:
   - component: {fileID: 6925551317099220088}
   m_Layer: 0
   m_Name: Wall_H (59)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7784,7 +7797,7 @@ GameObject:
   - component: {fileID: 7001207807213648943}
   m_Layer: 0
   m_Name: Wall_V (59)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7895,7 +7908,7 @@ GameObject:
   - component: {fileID: 3276382413861215357}
   m_Layer: 0
   m_Name: Wall_V (60)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8006,7 +8019,7 @@ GameObject:
   - component: {fileID: 3855500616564599001}
   m_Layer: 0
   m_Name: Wall_V (25)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8117,7 +8130,7 @@ GameObject:
   - component: {fileID: 5852489049834206854}
   m_Layer: 0
   m_Name: Wall_H (79)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8228,7 +8241,7 @@ GameObject:
   - component: {fileID: 8479172799448500492}
   m_Layer: 0
   m_Name: Wall_V (64)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8339,7 +8352,7 @@ GameObject:
   - component: {fileID: 6732080104855534456}
   m_Layer: 0
   m_Name: Wall_V (13)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8450,7 +8463,7 @@ GameObject:
   - component: {fileID: 6844713108848071033}
   m_Layer: 0
   m_Name: Wall_H (87)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8561,7 +8574,7 @@ GameObject:
   - component: {fileID: 7035966829919217566}
   m_Layer: 0
   m_Name: Wall_V (32)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8672,7 +8685,7 @@ GameObject:
   - component: {fileID: 805756345544911368}
   m_Layer: 0
   m_Name: Wall_V (52)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8783,7 +8796,7 @@ GameObject:
   - component: {fileID: 8750343967664020172}
   m_Layer: 0
   m_Name: Wall_V (2)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8894,7 +8907,7 @@ GameObject:
   - component: {fileID: 6218786999162370559}
   m_Layer: 0
   m_Name: Wall_H (81)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9005,7 +9018,7 @@ GameObject:
   - component: {fileID: 5850166253319016088}
   m_Layer: 0
   m_Name: Wall_H (3)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
