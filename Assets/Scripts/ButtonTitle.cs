@@ -7,12 +7,12 @@ using UnityEngine.EventSystems;
 public class ButtonTitle : MonoBehaviour, IPointerClickHandler
 {
     private string myname;
-    private Image myImage;
+    //private Image myImage;
     // Start is called before the first frame update
     void Start()
     {
         myname = this.name;
-        myImage = GetComponent<Image>();
+        //myImage = GetComponent<Image>();
     }
 
     // Update is called once per frame
@@ -43,6 +43,15 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
             {
                 GameManager.Instance.lvsel = !GameManager.Instance.lvsel;
             }
+        }
+        if (myname == "Bt_title")
+        {
+            GameManager.Instance.GameTitle();
+        }
+        if (myname == "Bt_replay")
+        {
+            GameManager.Instance.GameTitle();
+            GameManager.Instance.GameStart();
         }
     }
 }

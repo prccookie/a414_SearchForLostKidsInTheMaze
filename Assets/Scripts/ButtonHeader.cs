@@ -27,5 +27,13 @@ public class ButtonHeader : MonoBehaviour, IPointerClickHandler
         {
             GameManager.Instance.PauseChange();
         }
+        if (myname == "giveup")
+        {
+            GameManager.Instance.GiveupChange();
+        }
+        if (myname == "Yes_giveup")
+        {
+            GameManager.Instance.GameTitle();
+        }
     }
 }

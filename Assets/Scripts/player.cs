@@ -48,21 +48,24 @@ public class player : MonoBehaviour
             GameManager.Instance.key_right = false;
         }
 
-        if (this.gameObject.transform.position.x >= 30)
+        if (!GameManager.Instance.goalflag)
         {
-            GameManager.Instance.GameClear();
-        }
-        if (this.gameObject.transform.position.x <= -1)
-        {
-            GameManager.Instance.GameClear();
-        }
-        if (this.gameObject.transform.position.y >= 30)
-        {
-            GameManager.Instance.GameClear();
-        }
-        if (this.gameObject.transform.position.y <= -1)
-        {
-            GameManager.Instance.GameClear();
+            if (this.gameObject.transform.position.x >= 30)
+            {
+                GameManager.Instance.GameClear();
+            }
+            if (this.gameObject.transform.position.x <= -1)
+            {
+                GameManager.Instance.GameClear();
+            }
+            if (this.gameObject.transform.position.y >= 30)
+            {
+                GameManager.Instance.GameClear();
+            }
+            if (this.gameObject.transform.position.y <= -1)
+            {
+                GameManager.Instance.GameClear();
+            }
         }
 
         this.gameObject.transform.position = GameManager.Instance.gameObject.transform.position;
