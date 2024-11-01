@@ -10,6 +10,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject subCamera;
     public Camera cam1;
     public Camera cam2;
+    [System.NonSerialized]
+    public float ScAspect;
 
     public bool key_up;
     public bool key_down;
@@ -127,8 +129,10 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     };//迷路の経路24通り
 
     //ベストタイム
-    float[] besttimes = new float[6];//すべてのベストタイム
-    float thisBest;//今回の難易度のベストタイムbesttimes[level]
+    private float[] besttimes = new float[6];//すべてのベストタイム
+    //private float thisBest;//今回の難易度のベストタイムbesttimes[level]
+    [SerializeField]
+    private TextMeshProUGUI TextRecordTime;//記録画面のタイム一覧
 
     // Start is called before the first frame update
     void Start()
@@ -143,9 +147,6 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         im_front_r = score_front_r.GetComponent<Image>();
 
         Conglaturations.SetActive(false);
-        //maigo = level;
-        //MazeMake();
-        //subCamera.SetActive(false);
         //迷子の基礎座標
         KidPos[0] = new int[] { 0, 10 };
         KidPos[1] = new int[] { 0, 20 };
@@ -157,12 +158,12 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         KidPos[7] = new int[] { 20, 20 };
 
         //ベストタイム読み込み
-        besttimes[0] = PlayerPrefs.GetFloat("BestTime_0", 9999.90f);
-        besttimes[1] = PlayerPrefs.GetFloat("BestTime_1", 9999.90f);
-        besttimes[2] = PlayerPrefs.GetFloat("BestTime_2", 9999.90f);
-        besttimes[3] = PlayerPrefs.GetFloat("BestTime_3", 9999.90f);
-        besttimes[4] = PlayerPrefs.GetFloat("BestTime_4", 9999.90f);
-        besttimes[5] = PlayerPrefs.GetFloat("BestTime_5", 9999.90f);
+        besttimes[0] = PlayerPrefs.GetFloat("BestTime_0", 99999.0f);
+        besttimes[1] = PlayerPrefs.GetFloat("BestTime_1", 99999.0f);
+        besttimes[2] = PlayerPrefs.GetFloat("BestTime_2", 99999.0f);
+        besttimes[3] = PlayerPrefs.GetFloat("BestTime_3", 99999.0f);
+        besttimes[4] = PlayerPrefs.GetFloat("BestTime_4", 99999.0f);
+        besttimes[5] = PlayerPrefs.GetFloat("BestTime_5", 99999.0f);
         //besttimes[0] = PlayerPrefs.GetFloat("BestTime_0" + level + "_1", 999.90f);
         //PlayerPrefs.SetFloat("HIGHTIME_" + level + "_1", hightime1);
 
@@ -180,11 +181,11 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         thistime = (Time.time - timepoint) * 10;
         if (!goalflag)
         {
-            TextTime.text = string.Format("{0:00000}", thistime);
+            TextTime.text = string.Format("{0:00000}", Mathf.Clamp(thistime, 0, 10000));
         }
         else
         {
-            TextTime.text = string.Format("{0:00000}", timerecord);
+            TextTime.text = string.Format("{0:00000}", Mathf.Clamp(timerecord, 0, 10000));
         }
         TextTimeP.text = TextTime.text;
         //移動ボタンの表示の有無
@@ -373,6 +374,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         goalflag = false;
         PausePanel.SetActive(pause);
         GiveupPanel.SetActive(giveup);
+        TextRecordTime.text = string.Format("ベストタイム\r\n{0:00000}\r\n{1:00000}\r\n{2:00000}\r\n{3:00000}\r\n{4:00000}\r\n{5:00000}", besttimes[0], besttimes[1], besttimes[2], besttimes[3], besttimes[4], besttimes[5]);
     }
     public void GameStart()
     {

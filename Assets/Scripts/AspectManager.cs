@@ -25,5 +25,6 @@ public class AspectManager : MonoBehaviour
         ScCamera2 = 24 * 0.8f / ScAspect;
         GameManager.Instance.cam1.orthographicSize = ScCamera;
         GameManager.Instance.cam2.orthographicSize = ScCamera2;
+        GameManager.Instance.ScAspect = ScAspect;
     }
 }
