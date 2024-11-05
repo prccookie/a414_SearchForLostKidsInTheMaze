@@ -51,7 +51,9 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
         if (myname == "Bt_replay")
         {
             GameManager.Instance.GameTitle();
-            GameManager.Instance.GameStart();
+            //GameManager.Instance.GameStart();
+            //広告表示できるようにInvokeをはさむ
+            Invoke("GameManager.Instance.GameStart", 0.2f);
         }
     }
 }

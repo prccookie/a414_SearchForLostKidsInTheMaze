@@ -12,6 +12,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public Camera cam2;
     [System.NonSerialized]
     public float ScAspect;
+    public int AdsCount;
 
     public bool key_up;
     public bool key_down;
@@ -168,6 +169,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         //PlayerPrefs.SetFloat("HIGHTIME_" + level + "_1", hightime1);
 
         GameTitle();
+        //バナー広告を表示させるためにInvokeをはさむ（GameTitle内にtimeScale=0があるため）
+        //Invoke("GameTitle", 1.05f);
+        //はさんだら初期判定がうまくいかなくなった
     }
 
     // Update is called once per frame
@@ -189,7 +193,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         }
         TextTimeP.text = TextTime.text;
         //移動ボタンの表示の有無
-        if (wall_down || key_push)
+        if (wall_down || key_push || goalflag)
         {
             button_down.SetActive(false);
         }
@@ -197,7 +201,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             button_down.SetActive(true);
         }
-        if (wall_up || key_push)
+        if (wall_up || key_push || goalflag)
         {
             button_up.SetActive(false);
         }
@@ -205,7 +209,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             button_up.SetActive(true);
         }
-        if (wall_left || key_push)
+        if (wall_left || key_push || goalflag)
         {
             button_left.SetActive(false);
         }
@@ -213,7 +217,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             button_left.SetActive(true);
         }
-        if (wall_right || key_push)
+        if (wall_right || key_push || goalflag)
         {
             button_right.SetActive(false);
         }
@@ -372,6 +376,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         pause = false;
         giveup = false;
         goalflag = false;
+        key_push = false;
         PausePanel.SetActive(pause);
         GiveupPanel.SetActive(giveup);
         TextRecordTime.text = string.Format("ベストタイム\r\n{0:00000}\r\n{1:00000}\r\n{2:00000}\r\n{3:00000}\r\n{4:00000}\r\n{5:00000}", besttimes[0], besttimes[1], besttimes[2], besttimes[3], besttimes[4], besttimes[5]);
@@ -391,7 +396,6 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         Conglaturations.SetActive(true);
         timerecord = thistime;
         goalflag = true;
-        key_push = true;
         TextTimeR.text = TextTime.text;
         TextBestTime.text = TextTime.text;
         TextTimeR.text = string.Format("{0:00000}", timerecord);
@@ -410,10 +414,15 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         subCamera.SetActive(false);
         Time.timeScale = 0.0f;
         scene = 2;
+        AdsCount++;
         this.transform.position = Vector3.zero;
         im_front_r.fillAmount = im_front.fillAmount;
         //goalflag = false;
-        key_push = false;
+        //key_push = false;
+        if (AdsCount >= 5)
+        {
+
+        }
     }
     public void CameraChange()
     {
