@@ -168,10 +168,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         //besttimes[0] = PlayerPrefs.GetFloat("BestTime_0" + level + "_1", 999.90f);
         //PlayerPrefs.SetFloat("HIGHTIME_" + level + "_1", hightime1);
 
-        GameTitle();
         //バナー広告を表示させるためにInvokeをはさむ（GameTitle内にtimeScale=0があるため）
-        //Invoke("GameTitle", 1.05f);
-        //はさんだら初期判定がうまくいかなくなった
+        Invoke("GameTitle", 1.05f);
     }
 
     // Update is called once per frame
@@ -371,7 +369,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         subCamera.SetActive(false);
         Time.timeScale = 0.0f;
         scene = 0;
-        this.transform.position = Vector3.zero;
+        this.transform.position = Vector3.one;
         map = false;
         pause = false;
         giveup = false;
@@ -390,6 +388,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         im_back.fillAmount = level / 5.0f;
         Time.timeScale = 1.0f;
         scene = 1;
+        this.transform.position = Vector3.zero;
     }
     public void GameClear()
     {

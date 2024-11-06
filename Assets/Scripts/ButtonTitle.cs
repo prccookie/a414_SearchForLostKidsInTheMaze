@@ -46,14 +46,25 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
         }
         if (myname == "Bt_title")
         {
-            GameManager.Instance.GameTitle();
+            GameManager.Instance.scene = 3;
+            Time.timeScale = 1.0f;
+            //広告表示できるようにInvokeをはさむ
+            Invoke("to_title", 0.1f);
         }
         if (myname == "Bt_replay")
         {
-            GameManager.Instance.GameTitle();
-            //GameManager.Instance.GameStart();
-            //広告表示できるようにInvokeをはさむ
-            Invoke("GameManager.Instance.GameStart", 0.2f);
+            GameManager.Instance.scene = 3;
+            Time.timeScale = 1.0f;
+            Invoke("replay", 0.1f);
         }
+    }
+    private void to_title()
+    {
+        GameManager.Instance.GameTitle();
+    }
+    private void replay()
+    {
+        GameManager.Instance.GameTitle();
+        GameManager.Instance.GameStart();
     }
 }

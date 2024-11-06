@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: graphic_ad
   m_EditorClassIdentifier: 
   hashCode: -1808036036
-  material: {fileID: 7044455956257030543}
+  material: {fileID: 6889507131475651073}
   materialHashCode: 0
   m_Version: 1.1.0
   m_FaceInfo:
@@ -48,22 +48,22 @@ MonoBehaviour:
   m_SpriteGlyphTable:
   - m_Index: 0
     m_Metrics:
-      m_Width: 101
-      m_Height: 85
+      m_Width: 201
+      m_Height: 168
       m_HorizontalBearingX: 0
-      m_HorizontalBearingY: 85
-      m_HorizontalAdvance: 101
+      m_HorizontalBearingY: 168
+      m_HorizontalAdvance: 180
     m_GlyphRect:
       m_X: 0
       m_Y: 0
-      m_Width: 101
-      m_Height: 85
+      m_Width: 201
+      m_Height: 168
     m_Scale: 1
     m_AtlasIndex: 0
     sprite: {fileID: 1523643094, guid: 09e26c07963d3ea4da52e90c16bc0277, type: 3}
   spriteInfoList: []
   fallbackSpriteAssets: []
---- !u!21 &7044455956257030543
+--- !u!21 &6889507131475651073
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 1
