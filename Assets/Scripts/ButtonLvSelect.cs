@@ -32,5 +32,6 @@ public class ButtonLvSelect : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData pointerData)
     {
         GameManager.Instance.level = myid;
+        SoundManager.Instance.Play("レベル");
     }
 }

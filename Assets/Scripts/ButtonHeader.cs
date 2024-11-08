@@ -19,6 +19,7 @@ public class ButtonHeader : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
+        SoundManager.Instance.Play("ボタン");
         if (myname == "map")
         {
             GameManager.Instance.CameraChange();

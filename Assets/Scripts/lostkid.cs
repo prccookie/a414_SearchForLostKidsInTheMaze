@@ -62,6 +62,7 @@ public class lostkid : MonoBehaviour
         if (d1 < 0.5f)
         {
             GameManager.Instance.maigo --;
+            SoundManager.Instance.Play("キャッチ");
             Destroy(this.gameObject);
         }
     }

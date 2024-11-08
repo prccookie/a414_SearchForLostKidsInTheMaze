@@ -366,6 +366,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     }
     public void GameTitle()
     {
+        mainCamera.SetActive(true);
         subCamera.SetActive(false);
         Time.timeScale = 0.0f;
         scene = 0;
@@ -377,21 +378,26 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         key_push = false;
         PausePanel.SetActive(pause);
         GiveupPanel.SetActive(giveup);
-        TextRecordTime.text = string.Format("ベストタイム\r\n{0:00000}\r\n{1:00000}\r\n{2:00000}\r\n{3:00000}\r\n{4:00000}\r\n{5:00000}", besttimes[0], besttimes[1], besttimes[2], besttimes[3], besttimes[4], besttimes[5]);
+        TextRecordTime.text = string.Format("ベストタイム\n\r\n{0:00000}\r\n{1:00000}\r\n{2:00000}\r\n{3:00000}\r\n{4:00000}\r\n{5:00000}", besttimes[0], besttimes[1], besttimes[2], besttimes[3], besttimes[4], besttimes[5]);
+        MusicManager.Instance.MusicChange(0);
     }
     public void GameStart()
     {
         maigo = level;
         KidsSet(level);
         MazeMake();
+        mainCamera.SetActive(true);
         subCamera.SetActive(false);
         im_back.fillAmount = level / 5.0f;
         Time.timeScale = 1.0f;
         scene = 1;
         this.transform.position = Vector3.zero;
+        MusicManager.Instance.MusicChange(1);
     }
     public void GameClear()
     {
+        MusicManager.Instance.MusicStop();
+        SoundManager.Instance.Play("おめでとう");
         Conglaturations.SetActive(true);
         timerecord = thistime;
         goalflag = true;
@@ -410,18 +416,14 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     {
         CancelInvoke(); 
         Conglaturations.SetActive(false);
+        mainCamera.SetActive(true);
         subCamera.SetActive(false);
         Time.timeScale = 0.0f;
         scene = 2;
         AdsCount++;
         this.transform.position = Vector3.zero;
         im_front_r.fillAmount = im_front.fillAmount;
-        //goalflag = false;
-        //key_push = false;
-        if (AdsCount >= 5)
-        {
-
-        }
+        MusicManager.Instance.MusicChange(2);
     }
     public void CameraChange()
     {

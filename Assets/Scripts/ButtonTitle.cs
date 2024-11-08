@@ -22,6 +22,7 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
+        SoundManager.Instance.Play("ボタン");
         if (myname == "Bt_start")
         {
             if (!GameManager.Instance.lvsel)
